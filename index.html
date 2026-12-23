@@ -1,0 +1,165 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fracture Care</title><meta name="claude:search" content="Aplikasi edukasi dan pendampingan perawatan patah tulang (fraktur). Berisi log in profil, materi, checklist harian, catatan kondisi, pengingat, kuis, dan tanda bahaya. Tampilan ponsel bergradasi biru muda dengan tombol gelembung transparan."><meta name="theme-color" content="#b5e2ff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script>let t;try{t=localStorage.getItem("fc_theme")}catch{}document.documentElement.dataset.mode=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--tx:#0b2a55;--g:linear-gradient(135deg,#2f8fe8,#6cc8fb);--glass:linear-gradient(160deg,#ffffffb0,#ffffff40);--sh:inset 0 2px 3px #fff,inset 0 -6px 12px #5bb8f540,0 8px 20px #1b6fc22e;color-scheme:light;--panel:#ffffff70;--line:#fffc;--nav:#e3f4ffd9;--field:#ffffffc0;--bg:radial-gradient(circle at 12% 28%,#ffffffcc 0 45px,transparent 130px),radial-gradient(circle at 92% 68%,#ffffffaa 0 60px,transparent 170px),linear-gradient(165deg,#e6f7ff,#b5e2ff 50%,#83c8fb)}
+:root[data-mode=dark]{--tx:#e8f3ff;--glass:linear-gradient(160deg,#ffffff26,#ffffff0d);--sh:inset 0 1px 2px #ffffff40,inset 0 -6px 12px #2f8fe830,0 8px 20px #0006;color-scheme:dark;--panel:#16335c99;--line:#ffffff26;--nav:#0d2342f2;--field:#071a33cc;--bg:radial-gradient(circle at 12% 28%,#2f8fe855 0 45px,transparent 130px),radial-gradient(circle at 92% 68%,#6cc8fb33 0 60px,transparent 170px),linear-gradient(165deg,#0b1f3d,#08172e 50%,#050f21)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.6 Nunito,system-ui,sans-serif;color:var(--tx);min-height:100vh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg)}
+header,.card,details,nav{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px #1b6fc220}
+header{position:sticky;top:0;z-index:2;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 34px 34px;display:flex;gap:8px;align-items:center}
+h1{font-size:1.3rem;font-weight:900;flex:1}h2{font-size:1.1rem;margin-bottom:8px}
+main{max-width:600px;margin:auto;padding:18px}
+.card,details{border-radius:28px;padding:18px;margin-bottom:14px}
+summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:10px}
+ul,ol{padding-left:20px}p{margin-bottom:8px}
+button,.btn{font:700 1rem Nunito,system-ui,sans-serif;color:var(--tx);border:1.5px solid var(--line);border-radius:99px;padding:13px 18px;background:var(--glass);box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:transform .45s cubic-bezier(.3,1.8,.5,1),filter .3s;user-select:none}
+button:active,.btn:active{transform:scale(.91);filter:brightness(.92) saturate(1.4);transition-duration:.08s}
+.full{width:100%}.red{background:#d92d3ae0;color:#fff;box-shadow:0 8px 20px #d92d3a40}
+header button{width:42px;height:42px;padding:0;font-size:1.3rem}
+#shade{position:fixed;inset:0;background:#0b2a5555;z-index:3;opacity:0;pointer-events:none;transition:.3s}
+nav{position:fixed;z-index:4;top:0;bottom:0;right:0;width:250px;overflow:auto;background:var(--nav);padding:calc(20px + env(safe-area-inset-top)) 14px 20px;border-radius:34px 0 0 34px;transform:translateX(105%);visibility:hidden;transition:.45s cubic-bezier(.3,1.2,.4,1)}
+nav button{width:100%;text-align:left;margin-bottom:10px}
+.open nav{transform:none;visibility:visible}.open #shade{opacity:1;pointer-events:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid button{padding:18px 8px;border-radius:38px}.grid span{display:block;font-size:2rem}
+input,select,textarea{width:100%;font:inherit;padding:12px 16px;margin:4px 0 12px;border:1.5px solid var(--line);border-radius:20px;background:var(--field);color:var(--tx)}
+input[type=checkbox]{width:22px;height:22px;margin:0 10px 0 0;flex:none;accent-color:#2f8fe8}
+label.c{display:flex;align-items:center;padding:8px 0}
+.bar{height:12px;border-radius:9px;background:var(--field);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.chart{display:flex;gap:8px;align-items:flex-end;height:130px}.chart div{flex:1;text-align:center;font-size:.75rem}.chart i{display:block;background:var(--g);border-radius:10px;min-height:4px}
+#toast{position:fixed;z-index:5;left:16px;right:16px;bottom:24px;background:#0b2a55;color:#fff;padding:14px;border-radius:22px;text-align:center;transform:translateY(200%);visibility:hidden;transition:.4s}
+#toast.on{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+svg.i{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid span svg.i{width:1em;height:1em;color:#2f8fe8}
+.grid span{display:flex;justify-content:center;margin-bottom:6px}
+header button{display:grid;place-items:center;flex:none}
+.logo{width:38px;height:38px;flex:none}h1{white-space:nowrap;font-size:1.15rem!important}
+:focus-visible{outline:3px solid #2f8fe8;outline-offset:2px}
+.grid button[data-go=prof]{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:10px}
+.grid button[data-go=prof] span{margin:0;font-size:1.5rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:8px 0 12px}
+figure{text-align:center;font-size:.8rem;font-weight:700;line-height:1.3}figure svg{display:block;width:100%;height:130px;margin-bottom:4px;background:var(--field);border-radius:18px}
+</style></head><body>
+<header><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#2f8fe8"/><g fill="#fff" stroke="#fff"><path d="M180 332L332 180" stroke-width="66"/><circle cx="142" cy="320" r="48"/><circle cx="192" cy="370" r="48"/><circle cx="320" cy="142" r="48"/><circle cx="370" cy="192" r="48"/></g></svg><h1>Fracture Care</h1><button id="theme"></button><button data-go="prof" aria-label="Profil"></button><button id="menu" aria-label="Buka menu"></button></header>
+<div id="shade"></div><nav></nav><main></main><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),main=$('main');
+const I=Object.fromEntries(Object.entries({"move": "<path d=\"M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "home": "<path d=\"M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6\"/>", "book": "<path d=\"M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14\"/>", "check": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8 12l3 3 5-6\"/>", "chart": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "sprout": "<path d=\"M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 12c0-5 3-8 8-8 0 5-3 8-8 8z\"/>", "quiz": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01\"/>", "alert": "<path d=\"M12 3L2 20h20zM12 10v4M12 17h.01\"/>", "phone": "<path d=\"M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19\"/>", "moon": "<path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z\"/>"}).map(([k,p])=>[k,`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`]));
+let me='',guest=false;try{me=localStorage.getItem('fc_me')||''}catch{}
+const key=k=>'fc_'+(me&&k!=='users'?me+'_':'')+k;
+const setMe=v=>{me=v;try{localStorage.setItem('fc_me',v)}catch{}};
+const login=()=>`<form class="card" id="fl"><h2>${I.user} Masuk ke profil</h2><label>Nama<input name="name" required maxlength="30" autocomplete="username"></label><label>PIN 4 angka<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label><button class="full">Masuk atau daftar</button><p>Profil tersimpan di perangkat ini saja. Jangan pakai PIN ATM atau PIN penting lain.</p></form>`;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(key(k)))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem(key(k),JSON.stringify(v))}catch{}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('id-ID');
+const li=(a,t='ul')=>`<${t}><li>${a.split('|').join('</li><li>')}</li></${t}>`;
+const card=(h,b)=>`<div class="card"><h2>${h}</h2>${b}</div>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t.x);t.x=setTimeout(()=>t.className='',3500)}
+const pages={home:[I.home,'Home'],edu:[I.book,'Edukasi Fraktur'],care:[I.check,'Daily Care'],mon:[I.chart,'Health Monitor'],rem:[I.clock,'Smart Reminder'],rec:[I.sprout,'Recovery Journey'],quiz:[I.quiz,'Bone Quiz'],sos:[I.alert,'Emergency Alert'],rehab:[I.move,'Rehabilitasi'],prof:[I.user,'Profil']};
+const danger=()=>li('Nyeri berat yang semakin meningkat|Kesemutan atau mati rasa|Jari tangan/kaki pucat, biru, atau dingin|Pembengkakan berlebihan|Sulit menggerakkan jari|Luka operasi merah, panas, bernanah, atau demam|Nyeri dan bengkak betis setelah operasi/imobilisasi|Sesak napas atau nyeri dada mendadak');
+
+const shape=(p,y=0,x=0)=>`<g transform="translate(${x} ${y})"><g stroke="#8a6d45" stroke-width="3">${p}</g><g fill="#f6e7c8">${p}</g></g>`;
+const end=y=>`<circle cx="24" cy="${y}" r="8" fill="#f6e7c8"/><circle cx="36" cy="${y}" r="8" fill="#f6e7c8"/>`;
+const rc=(y,h)=>`<rect x="23" y="${y}" width="14" height="${h}" fill="#f6e7c8"/>`;
+const bone=shape(end(14)+rc(14,72)+end(86));
+const crack=d=>`<path d="${d}" fill="none" stroke="#c4202f" stroke-width="2.5" stroke-linejoin="round"/>`;
+const skin='<rect x="7" y="1" width="46" height="98" rx="20" fill="#eeb591" opacity=".55"/>';
+const figs=a=>`<div class="figs">${a.map(([n,g])=>`<figure><svg viewBox="0 0 60 100" role="img" aria-label="Ilustrasi ${n}">${g}</svg>${n}</figure>`).join('')}</div>`;
+const gJ=()=>figs([
+['Tertutup',skin+bone+crack('M22 55L38 45')],
+['Terbuka',skin+shape(end(14)+rc(14,32),0,6)+'<ellipse cx="49" cy="49" rx="6" ry="9" fill="#c4202f"/>'+shape('<path d="M36 42L53 48L37 52Z"/>')+shape(rc(54,32)+end(86))],
+['Transversal',bone+crack('M22 50H38')],
+['Oblik',bone+crack('M22 60L38 40')],
+['Spiral',bone+crack('M23 66C48 58 12 50 37 40C45 36 30 32 25 33')],
+['Kominutif',bone+crack('M22 42L30 50L22 59M38 40L30 50L38 60')],
+['Inkomplet',bone+crack('M22 50L27 48L32 51')],
+['Stress',bone+crack('M24 47h6M24 52h4')],
+['Displaced',shape(end(14)+rc(14,32),0,-5)+shape(rc(52,34)+end(86),0,6)]]);
+const gT=()=>figs([
+['Gips',skin+bone+crack('M22 50H38')+'<rect x="10" y="26" width="40" height="48" rx="8" fill="#fff" stroke="#7d93ad" stroke-width="2" opacity=".92"/><path d="M11 38L49 32M11 52L49 46M11 66L49 60" stroke="#b6c6d8" fill="none"/>'],
+['ORIF (plate dan screw)',skin+bone+crack('M22 50H38')+'<rect x="34" y="27" width="7" height="46" rx="3" fill="#9aabbc" stroke="#46586b"/><path d="M26 33H40M26 42H40M26 58H40M26 67H40" stroke="#46586b" stroke-width="2.5"/>'],
+['Fiksasi eksternal',skin+bone+crack('M22 50H38')+'<path d="M28 26H57M28 37H57M28 63H57M28 74H57" stroke="#46586b" stroke-width="2.5"/><rect x="54" y="21" width="5" height="58" rx="2" fill="#46586b"/>']]);
+const edu=()=>[
+['Mengenal fraktur','<p>Fraktur adalah terputusnya keutuhan jaringan tulang, sebagian atau seluruhnya, akibat benturan, jatuh, kecelakaan, atau tekanan berulang.</p><b>Penyebab</b>'+li('Kecelakaan lalu lintas|Jatuh atau terpeleset|Cedera olahraga|Benturan keras|Tekanan berulang|Tulang rapuh (osteoporosis)')+'<b>Faktor risiko</b>'+li('Usia lanjut|Kepadatan tulang rendah|Aktivitas berisiko jatuh/benturan|Kondisi yang melemahkan tulang')],
+['Jenis-jenis fraktur',gJ()+li('<b>Tertutup</b>: tanpa luka yang berhubungan dengan patahan|<b>Terbuka</b>: patahan berhubungan dengan luka, berisiko infeksi, perlu penanganan segera|<b>Komplet</b>: patah sepenuhnya; <b>inkomplet</b>: retak/sebagian|<b>Displaced</b>: ujung tulang bergeser; <b>non-displaced</b>: tetap sejajar|<b>Transversal</b>: melintang; <b>oblik</b>: menyerong; <b>spiral</b>: melingkar|<b>Kominutif</b>: beberapa fragmen; <b>stress</b>: retak akibat tekanan berulang')],
+['Tanda dan gejala',li('Nyeri dan nyeri tekan|Bengkak dan memar|Deformitas (perubahan bentuk)|Gerak terbatas|Sulit berdiri, berjalan, atau memakai anggota tubuh')+'<p>Diagnosis tetap harus oleh tenaga kesehatan.</p>'],
+['Pemeriksaan',li('<b>Anamnesis</b>: kapan dan bagaimana cedera, lokasi nyeri, riwayat penyakit tulang|<b>Fisik</b>: kulit, bengkak, bentuk, gerak, sirkulasi dan saraf di bawah cedera|<b>Penunjang</b>: rontgen, CT scan atau MRI bila perlu')],
+['Penatalaksanaan',gT()+li('<b>Nonoperatif</b>: gips, bidai, obat sesuai resep|<b>ORIF</b>: operasi dengan plate, screw, atau rod|<b>Fiksasi eksternal</b>: penyangga di luar tubuh dengan pin|<b>Rehabilitasi</b>: kekuatan otot, gerak sendi, keseimbangan')],
+['Perawatan di rumah','<b>Gips</b>'+li('Jaga bersih dan kering|Jangan memasukkan benda ke dalam gips|Jangan memotong/melepas sendiri|Perhatikan bila terlalu ketat/longgar|Tinggikan sesuai anjuran|Gerakkan jari bila diperbolehkan|Jangan diberi beban sebelum diizinkan dokter')+'<b>Pascaoperasi</b>'+li('Balutan bersih dan kering, jangan diganti tanpa instruksi|Obat sesuai resep|Kontrol sesuai jadwal|Latihan sesuai fisioterapis')+'<b>Sehari-hari</b>'+li('Pakai alat bantu jalan bila disarankan|Hindari lantai licin|Minta bantuan saat berpindah')],
+['Nutrisi pemulihan',li('<b>Kalsium</b>: susu, yoghurt, tahu, teri|<b>Vitamin D</b>: ikan berlemak, kuning telur|<b>Protein</b>: telur, ikan, ayam, tempe|<b>Vitamin C</b>: jeruk, jambu biji, pepaya|<b>Fosfor</b>: ikan, telur, susu')+'<p>Penuhi cairan, hindari rokok, jangan minum suplemen dosis tinggi tanpa anjuran.</p>'],
+['Komplikasi',li('Infeksi|Sindrom kompartemen: tekanan dalam ruang otot merusak saraf dan otot|Gangguan neurovaskular|Delayed union (lambat menyatu), nonunion (gagal), malunion (posisi salah)|DVT: bekuan darah di vena dalam')],
+['Pencegahan',li('Cukup kalsium dan vitamin D|Aktif sesuai kemampuan|Alas kaki tidak licin, pelindung saat aktivitas berisiko|Tidak merokok|Periksa tulang bila berisiko osteoporosis|Rumah terang, bebas kabel, lantai kering, pegangan di kamar mandi')],
+['Peran perawat',li('Mengkaji nyeri, bengkak, mobilitas, neurovaskular|Mengelola nyeri dan membantu mobilisasi aman|Edukasi perawatan luka dan gips|Memantau komplikasi dan menilai kepatuhan')+'<b>Contoh masalah keperawatan</b>'+li('Nyeri akut b.d. agen pencedera fisik|Gangguan mobilitas fisik|Risiko infeksi|Risiko disfungsi neurovaskular perifer|Defisit pengetahuan')],
+['Sumber materi',li('MedlinePlus: Fractures, Bone Fracture Repair, Compartment Syndrome|AAOS: Care of Casts and Splints|Kemenkes RI: Proses Tahapan Penyembuhan Patah Tulang|NHS: Broken Leg|UCLH: Preventing Surgical Wound Infections')]
+].map((m,i)=>`<details><summary>${i+1}. ${m[0]}</summary>${m[1]}</details>`).join('');
+
+const tasks='Minum obat sesuai resep|Gips bersih dan kering (bila memakai)|Periksa warna dan kondisi jari|Latihan sesuai fisioterapis|Makan bergizi|Hindari aktivitas terlarang|Catat nyeri dan keluhan|Ingat jadwal kontrol'.split('|');
+const quiz=[['Apa yang dimaksud fraktur?','Penyakit otot|Terputusnya kontinuitas tulang|Peradangan sendi|Cedera kulit',1],
+['Fraktur dengan luka yang terhubung ke patahan disebut?','Terbuka|Tertutup|Stress|Inkomplet',0],
+['Patahan menjadi beberapa fragmen disebut?','Oblik|Transversal|Kominutif|Spiral',2],
+['Pemeriksaan penunjang utama fraktur?','EKG|Tes mata|Spirometri|Rontgen',3],
+['Saat gatal di dalam gips, sebaiknya?','Digaruk dengan lidi|Tidak memasukkan benda apa pun|Gips dibasahi|Gips dipotong',1],
+['Nutrisi untuk pembentukan kolagen?','Vitamin C|Kafein|Garam|Gula',0],
+['Fase pertama penyembuhan tulang?','Remodeling|Kalus keras|Inflamasi|Kalus lunak',2],
+['Tulang menyatu pada posisi salah disebut?','Nonunion|Malunion|Delayed union|DVT',1],
+['Tanda bahaya pada jari?','Hangat|Merah muda|Mudah digerakkan|Pucat dan mati rasa',3],
+['Cara mencegah jatuh di rumah?','Pencahayaan cukup|Lantai basah|Kabel berserakan|Alas kaki licin',0]];
+let q=0,score=0;
+
+const view={
+home:()=>!me&&!guest?login()+`<button class="full" data-guest>Lanjut sebagai tamu</button>`:`<div class="card"><h2>Halo, ${me?esc(get('users',{})[me]?.name||me):'tamu'}!</h2><p>“Pemulihan butuh kesabaran. Satu langkah kecil setiap hari adalah kemajuan.”</p></div><div class="grid">${Object.entries(pages).slice(1).map(([k,[i,n]])=>`<button data-go="${k}"><span>${i}</span>${n}</button>`).join('')}</div>`,
+edu,
+prof:()=>me?card(I.user+' '+esc(get('users',{})[me]?.name||me),'<p>Checklist, catatan, dan pengingatmu tersimpan di profil ini.</p><button class="full" data-out>Keluar</button>'):login(),
+care(){let d=get('care',{});if(d.day!==today())d={day:today(),done:[]};const p=Math.round(d.done.length/tasks.length*100);
+return card('Progres hari ini: '+p+'%',`<div class="bar"><i style="width:${p}%"></i></div>`+tasks.map((t,i)=>`<label class="c"><input type="checkbox" data-task="${i}" ${d.done.includes(i)?'checked':''}>${t}</label>`).join(''))},
+mon(){const h=get('mon',[]);const opt=(n,l,o)=>`<label>${l}<select name="${n}">${o.split('|').map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+return `<form class="card" id="fm"><label>Skala nyeri: <b id="pv">3</b>/10<input type="range" name="pain" min="0" max="10" value="3" oninput="pv.textContent=value"></label><label>Lokasi nyeri<input name="loc"></label>${opt('swell','Pembengkakan','Tidak|Ringan|Berat')}${opt('numb','Kesemutan/mati rasa','Tidak|Ya')}${opt('color','Warna jari','Normal|Pucat|Biru')}${opt('wound','Luka operasi','Tidak ada|Baik|Merah/panas|Bernanah')}<label>Suhu (°C), bila dipantau<input name="temp" type="number" step="0.1" min="34" max="43"></label><label>Keluhan tambahan<textarea name="note"></textarea></label><button class="full">Simpan catatan</button><p>Bukan alat diagnosis.</p></form>`+card('Grafik nyeri (7 catatan terakhir)',h.length?`<div class="chart">${h.slice(-7).map(x=>`<div>${x.pain}<i style="height:${x.pain*9}px"></i>${x.d.slice(0,5)}</div>`).join('')}</div>`:'<p>Belum ada catatan. Isi formulir di atas.</p>')+h.slice(-7).reverse().map(x=>card(esc(x.d),`Nyeri ${x.pain}/10 ${esc(x.loc)}<br>Bengkak: ${x.swell}, kesemutan: ${x.numb}, jari: ${x.color}, luka: ${x.wound}${x.temp?', suhu: '+esc(x.temp)+'°C':''}<br>${esc(x.note)}`)).join('')},
+rem(){return `<form class="card" id="fr"><label>Jenis<select name="t"><option>Minum obat<option>Kontrol<option>Perawatan luka<option>Fisioterapi<option>Latihan<option>Istirahat</select></label><label>Jam<input type="time" name="h" required></label><button class="full">Tambah pengingat harian</button><p>Notifikasi muncul selama aplikasi terbuka. Agar tetap berbunyi saat ditutup, simpan juga ke Google Calendar.</p></form>`+get('rem',[]).map((r,i)=>{const s=new Date().toISOString().slice(0,10).replace(/-/g,'')+'T'+r.h.replace(':','')+'00';return card(`${esc(r.h)} ${esc(r.t)}`,`<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(r.t)}&dates=${s}/${s}&recur=RRULE:FREQ%3DDAILY">Ke Google Calendar</a> <button data-del="${i}">Hapus</button>`)}).join('')},
+rec:()=>[['1. Inflamasi','Terbentuk bekuan darah (hematoma), area nyeri dan bengkak.'],['2. Kalus lunak','Jaringan baru mulai menyambungkan patahan.'],['3. Kalus keras','Jaringan tulang baru semakin mengeras.'],['4. Remodeling','Tulang dibentuk ulang menjadi matang dan kuat.']].map(a=>card(a[0],a[1])).join('')+card('Ingat','Waktu pemulihan tiap orang berbeda. Nyeri berkurang belum tentu tulang sudah menyatu. Ikuti anjuran dokter.'),
+quiz(){if(q>=quiz.length)return card(`Skor kamu: ${score*10}/100`,`<p>${score} dari ${quiz.length} benar.</p><button data-again>Ulangi kuis</button>`);const [s,o]=quiz[q];return card(`Soal ${q+1}/${quiz.length}`,`<p>${s}</p>`+o.split('|').map((x,i)=>`<button class="full" style="margin-top:8px" data-ans="${i}">${x}</button>`).join(''))},
+sos:()=>card(I.alert+' Segera cari pertolongan medis bila ada:',danger()+'<p>Jangan hanya mengandalkan aplikasi. Hubungi tenaga kesehatan atau ke IGD. Sesak napas atau nyeri dada mendadak adalah darurat.</p><a class="btn red full" href="tel:119">'+I.phone+' Hubungi 119</a>')};
+
+view.rehab=()=>card('Sebelum mulai','<p>Bidai atau gips dilepas <b>belum tentu</b> tulang sudah pulih penuh. Mulai latihan hanya setelah diizinkan dokter atau fisioterapis, termasuk kapan boleh menumpu berat badan atau mengangkat beban. Panduan ini umum, bukan program pribadi.</p>')+
+card('Tahapan',li('<b>Gerak sendi</b>: gerakkan pelan untuk mengurangi kaku|<b>Penguatan</b>: tambah tahanan ringan bila sudah diizinkan|<b>Fungsi</b>: kembali bertahap ke aktivitas, jalan, dan keseimbangan','ol')+'<p>Lakukan tiap gerakan pelan, 5–10 kali, 3–4 kali sehari, kecuali terapismu memberi anjuran lain. Kaku dan sedikit tidak nyaman itu wajar.</p>')+
+[['Pergelangan tangan dan jari',['Kepalkan tangan lalu buka jari lebar-lebar','Sentuhkan ibu jari ke tiap ujung jari','Lengan bawah di meja, telapak menggantung: tekuk pergelangan ke atas dan ke bawah','Geser tangan ke kiri dan kanan seperti melambai','Siku menempel badan, putar telapak menghadap atas lalu bawah'],'Tahap lanjut: remas bola lunak, angkat botol kecil.']
+,['Siku dan lengan',['Tekuk siku mendekati bahu, lalu luruskan sejauh nyaman','Putar telapak menghadap atas dan bawah','Buka dan kepalkan tangan'],'Jangan memaksa siku lurus atau menariknya dengan tangan lain tanpa anjuran.']
+,['Bahu dan lengan atas',['Ayunan pendulum: bertumpu di meja, biarkan lengan menggantung dan buat lingkaran kecil','Angkat bahu lalu putar ke belakang','Duduk, geser tangan di atas meja ke depan lalu kembali'],'Tahap lanjut: rambatkan jari di dinding ke atas.']
+,['Lutut dan paha',['Kencangkan paha dengan menekan lutut ke kasur, tahan 5 detik','Berbaring, geser tumit mendekati bokong lalu luruskan','Duduk, luruskan lutut perlahan lalu turunkan'],'Tahap lanjut: angkat kaki lurus, berdiri dari kursi.']
+,['Pergelangan kaki dan telapak',['Gerakkan telapak ke atas dan ke bawah','Putar pergelangan searah dan berlawanan jarum jam','Arahkan telapak ke dalam dan ke luar','Cengkeram handuk dengan jari kaki'],'Tahap lanjut, bila boleh menumpu: jinjit sambil berpegangan, berdiri satu kaki dekat dinding.']
+].map(([n,g,l])=>`<details><summary>${n}</summary>${li(g.join('|'),'ol')}<p>${l}</p></details>`).join('')+
+card(I.alert+' Hentikan dan hubungi dokter bila',li('Nyeri tajam atau terus memburuk|Bengkak bertambah, merah, atau panas|Kesemutan, mati rasa, atau jari pucat/biru|Bentuk berubah, terdengar bunyi patah, atau tiba-tiba tidak bisa menumpu|Betis nyeri dan bengkak')+'<p>Sesak napas atau nyeri dada mendadak: hubungi 119.</p>')+
+card('Rujukan','<p>Disusun dari pola umum leaflet rehabilitasi pasca-gips NHS (Inggris). Patah pinggul, paha, tulang belakang, atau pascaoperasi perlu program khusus dari fisioterapis.</p>');
+const cur=()=>view[location.hash.slice(1)]?location.hash.slice(1):'home';
+function render(){const p=cur();main.innerHTML=(p==='home'?'':`<h2>${pages[p].join(' ')}</h2>`)+view[p]();}
+const menu=o=>document.body.classList.toggle('open',o);
+$('nav').innerHTML=Object.entries(pages).map(([k,[i,n]])=>`<button data-go="${k}">${i} ${n}</button>`).join('');
+$('#menu').onclick=()=>menu();$('#shade').onclick=()=>menu(false);
+onhashchange=()=>{menu(false);render();scrollTo(0,0)};
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){menu(false);location.hash=d.go}
+if(d.ans){const ok=+d.ans===quiz[q][2];if(ok)score++;toast(ok?'Benar!':'Jawaban: '+quiz[q][1].split('|')[quiz[q][2]]);q++;render()}
+if('guest'in d){guest=true;render()}
+if('out'in d){setMe('');guest=false;if(cur()==='home')render();else location.hash='home'}
+if('again'in d){q=score=0;render()}
+if(d.del){const r=get('rem',[]);r.splice(+d.del,1);set('rem',r);render()}});
+main.addEventListener('change',e=>{const i=e.target.dataset.task;if(i===undefined)return;let d=get('care',{});if(d.day!==today())d={day:today(),done:[]};d.done=d.done.filter(x=>x!==+i);if(e.target.checked)d.done.push(+i);set('care',d);render()});
+main.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+if(e.target.id==='fl'){const u=get('users',{}),id='u_'+f.name.trim().toLowerCase();if(u[id]&&u[id].pin!==f.pin)return toast('PIN salah. Coba lagi.');const baru=!u[id];if(baru){u[id]={name:f.name.trim(),pin:f.pin};set('users',u)}setMe(id);toast(baru?'Profil baru dibuat':'Berhasil masuk');if(cur()==='home')render();else location.hash='home';return}
+if(e.target.id==='fm'){const h=get('mon',[]);h.push({...f,d:today()});set('mon',h.slice(-60));render();
+if(f.pain>=7||f.swell==='Berat'||f.numb==='Ya'||f.color!=='Normal'||f.wound==='Bernanah'||f.wound==='Merah/panas'||f.temp>=38){location.hash='sos';toast('Ada tanda bahaya. Segera hubungi tenaga kesehatan atau ke IGD.')}else toast('Tersimpan. Tetap pantau tanda bahaya.')}
+else{const r=get('rem',[]);r.push(f);set('rem',r);if(window.Notification)Notification.requestPermission();render();toast('Pengingat ditambahkan')}});
+setInterval(()=>{const h=new Date().toTimeString().slice(0,5),r=get('rem',[]);r.forEach(x=>{if(x.h===h&&x.last!==today()){x.last=today();set('rem',r);toast('Waktunya: '+x.t);if(window.Notification&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(s=>s.showNotification('Fracture Care',{body:'Waktunya: '+x.t,icon:'icon-192.png'}))}})},15000);
+$('[data-go="prof"]').innerHTML=I.user;$('#menu').innerHTML=I.menu;
+const paint=m=>{document.documentElement.dataset.mode=m;const d=m==='dark';$('#theme').innerHTML=d?I.sun:I.moon;$('#theme').setAttribute('aria-label',d?'Ganti ke mode terang':'Ganti ke mode gelap');$('meta[name=theme-color]').content=d?'#0b1f3d':'#b5e2ff'};
+$('#theme').onclick=()=>{const m=document.documentElement.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('fc_theme',m)}catch{}paint(m)};
+paint(document.documentElement.dataset.mode);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>
