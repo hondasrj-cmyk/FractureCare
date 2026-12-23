@@ -1,2 +1,0 @@
-{"id":"./","name":"Fracture Care","short_name":"FractureCare","description":"Edukasi dan pendampingan perawatan pasien fraktur","lang":"id","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#fff7fa","theme_color":"#f8c8dc","categories":["health","education","medical"],
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
